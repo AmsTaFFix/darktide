@@ -137,7 +137,8 @@ local function cooldown_state(player_unit, ability_extension, ability_settings, 
 
 	local in_process_of_going_on_cooldown = false
 	local force_on_cooldown = false
-	local pause_settings = ability_settings.pause_cooldown_settings
+	-- Patch 1.14 renamed pause_cooldown_settings to pause_resource_regen_settings
+	local pause_settings = ability_settings.pause_resource_regen_settings or ability_settings.pause_cooldown_settings
 	local buff_extension = type(pause_settings) == "table" and readable_buff_extension(player_unit)
 
 	if buff_extension then

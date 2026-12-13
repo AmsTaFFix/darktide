@@ -4,6 +4,9 @@ All notable changes to this unofficial reupload of Squad HUD are documented here
 
 ## [Unreleased]
 
+### Fixed
+- An ability that is still running (e.g. a Zealot's or Psyker's timed combat ability) no longer showed its remaining duration after game patch 1.14, which renamed the setting the panel reads it from.
+
 ## 1.7.0 — 2026-12-13
 
 ### Added
