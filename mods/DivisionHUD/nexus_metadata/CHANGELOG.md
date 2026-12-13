@@ -4,6 +4,9 @@ All notable changes to this unofficial reupload of Division HUD are documented h
 
 ## [Unreleased]
 
+### Fixed
+- Division HUD crashed on entering a mission with "attempt to call method 'ability_pause_cooldown_settings' (a nil value)" after game patch 1.14, which renamed that method. The combat-ability bar now reads the renamed method.
+
 ## 1.11.0 — 2026-10-30
 
 Community fixes by LucLeto.
