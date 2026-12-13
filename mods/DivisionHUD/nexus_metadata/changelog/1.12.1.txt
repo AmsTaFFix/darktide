@@ -1,0 +1,1 @@
+Fixed the combat ability bar showing a single bar that reset on every charge with 5 or more charges (e.g. a Skitarii with Redline and its +1 max stacks node). It now shows one segment per charge, up to 8.
