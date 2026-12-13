@@ -4,6 +4,9 @@ All notable changes to this unofficial reupload of Division HUD are documented h
 
 ## [Unreleased]
 
+### Fixed
+- With 5 or more combat ability charges (e.g. a Skitarii with Redline and its +1 max stacks node) the ability bar showed a single bar that reset on every charge. It now shows one segment per charge, up to 8.
+
 ## 1.12.0 — 2026-12-13
 
 ### Added
