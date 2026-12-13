@@ -1,0 +1,4 @@
+Added a split ability badge for a Sister with two combat abilities: the left part shows her first ability and the right part her second, each with its own cooldown fill and ready glow. Panels of every other class look the same as before.
+Fixed a blank white square instead of a blitz icon for a Sister who takes a second combat ability instead of a grenade. The blitz box is now hidden for her, as in vanilla.
+Fixed a Sister's ability looking on cooldown while she had enough faith to use it. Each ability is now ready once the shared pool covers its own cost.
+Fixed a Sister with only her second ability picked showing no ability badge. That ability now takes the normal full-size badge.

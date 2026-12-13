@@ -40,6 +40,7 @@ It is for players who want the squad state to be easier to read at a glance: who
 [*]Long names can animate inside the name area instead of overflowing.[/*]
 [*]Optional player-colored names, with inactive gray styling for bots, dead players, and rescued/hogtied players.[/*]
 [*]Optional total level next to player names, calculated from character progression data exposed by the game backend.[/*]
+[*]A Sister with two combat abilities gets one split ability badge showing both, each with its own cooldown and ready glow.[/*]
 [*]Inventory icons show grenade/blitz, ammo state, medical crate, ammo crate, stimms, and expedition salvage when available.[/*]
 [*]Grenade/blitz and ammo values can be hidden, always shown, or shown for 5 seconds after they change.[/*]
 [*]Ammo value can be displayed as a percentage, as ammo count only, or as current / max ammo (default).[/*]

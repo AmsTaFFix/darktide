@@ -4,6 +4,8 @@ All notable changes to this unofficial reupload of Squad HUD are documented here
 
 ## [Unreleased]
 
+## 1.7.0 — 2026-12-13
+
 ### Added
 - A Sister with two combat abilities gets one wider, split ability badge: the left part shows her first ability and the right part her second, each with its own cooldown fill and ready glow. Panels of every other class look the same as before.
 
