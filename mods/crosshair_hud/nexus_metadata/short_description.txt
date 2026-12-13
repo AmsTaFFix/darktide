@@ -1,1 +1,1 @@
-Unofficial, temporary bugfix build of "Crosshair HUD" by Fracticality. Fixes crashes game patch 1.13 introduced - nothing else. All credit to Fracticality.
+Adds Toughness/Health/Coherency/Ammo/Reload/Grenade/Ability indicators around your crosshair. Unofficial build of "Crosshair HUD" by Fracticality, fixing bugs game updates keep introducing. All credit to Fracticality.

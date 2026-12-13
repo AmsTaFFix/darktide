@@ -4,6 +4,8 @@ All notable changes to this bugfix reupload of Crosshair HUD are documented here
 
 ## [Unreleased]
 
+## 2.0.7 — 2026-12-13
+
 ### Fixed
 - Crash on kinetic flayer / warp charge indicators (`Can't find a texture 'content/ui/textures/frames/talents/circular_frame'`) — wrong texture path, missing the `nodes/` segment the game actually uses.
 

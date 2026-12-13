@@ -1,0 +1,1 @@
+Fixed crash on kinetic flayer / warp charge indicators caused by a wrong texture path (circular frame texture was missing the nodes folder segment the game actually uses)
