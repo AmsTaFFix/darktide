@@ -4,6 +4,9 @@ All notable changes to this unofficial reupload of Squad HUD are documented here
 
 ## [Unreleased]
 
+### Fixed
+- Blank white square instead of a blitz icon in the teammate panel when a Sister takes a second combat ability in the blitz slot instead of a grenade; shows the same generic icon the vanilla team panel falls back to.
+
 ## 1.6.1 — 2026-11-03
 
 ### Fixed

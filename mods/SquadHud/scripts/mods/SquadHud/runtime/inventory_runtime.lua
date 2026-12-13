@@ -15,6 +15,7 @@ local GRENADE_ABILITY_SLOT_NAME = "slot_grenade_ability"
 local GRENADE_ABILITY_ID = "grenade_ability"
 local RANGED_SLOT_NAME = "slot_secondary"
 local AMMO_ICON = "content/ui/materials/hud/icons/party_ammo"
+local DEFAULT_GRENADE_ICON = "content/ui/materials/hud/icons/party_throwable"
 local MAX_STATUS = 3
 local AMMO_UPDATE_INTERVAL = 0.1
 local NO_ICONS = {}
@@ -224,7 +225,17 @@ local function grenade_hud_icon(player, inventory_component, visual_loadout_exte
 	local ability_template_name = ability and ability.ability_template
 	local ability_template = ability_template_name and AbilityTemplates[ability_template_name]
 
-	return ability_template and (ability_template.hud_icon_small or ability_template.hud_icon) or ability and ability.hud_icon
+	hud_icon = ability and ability.hud_icon_small or ability_template and ability_template.hud_icon_small
+
+	if hud_icon then
+		return hud_icon
+	end
+
+	-- A combat ability with no small HUD icon of its own (e.g. a second combat ability taking the
+	-- blitz slot) only has a `hud_icon` texture, which this box's texture pass can't render as a
+	-- material (shows a blank white square). Vanilla's team panel only ever reads hud_icon_small
+	-- and otherwise leaves its default icon in place, so match that instead of using the texture.
+	return ability and DEFAULT_GRENADE_ICON or nil
 end
 
 local function grenade_status(player, ability_extension)
