@@ -82,10 +82,26 @@ local function build_scenegraph(ability_bar_width, metrics)
 			size = { area_width, area_height },
 			position = { 0, 0, 0 },
 		},
+		-- Second ability icon (a second combat ability in the blitz slot, e.g. the Sister): sits right of the
+		-- first; ability_icon.lua slides this anchor left onto the first's spot while the first is hidden.
+		div_ability_icon_anchor_2 = {
+			parent = "ability_bar",
+			horizontal_alignment = "left",
+			vertical_alignment = "bottom",
+			size = { area_width, area_height },
+			position = { anchor_x + area_width + metrics.gap, 0, 10 },
+		},
+		div_ability_icon_area_2 = {
+			parent = "div_ability_icon_anchor_2",
+			horizontal_alignment = "left",
+			vertical_alignment = "bottom",
+			size = { area_width, area_height },
+			position = { 0, 0, 0 },
+		},
 	}
 end
 
-local function build_widget_definition(metrics)
+local function build_widget_definition(metrics, scenegraph_id)
 	local w = metrics.width
 	local h = metrics.height
 	local frame_size = metrics.frame_size
@@ -134,7 +150,7 @@ local function build_widget_definition(metrics)
 				color = table.clone(M.ACTIVE_COLORS.frame_glow),
 			},
 		},
-	}, "div_ability_icon_area")
+	}, scenegraph_id)
 end
 
 function M.build(ability_bar_width, ability_bar_strip_height, sc)
@@ -144,8 +160,11 @@ function M.build(ability_bar_width, ability_bar_strip_height, sc)
 	return {
 		scenegraph_definition = scenegraph_definition,
 		widget_definitions = {
-			ability_icon = build_widget_definition(metrics),
+			ability_icon = build_widget_definition(metrics, "div_ability_icon_area"),
+			ability_icon_2 = build_widget_definition(metrics, "div_ability_icon_area_2"),
 		},
+		ABILITY_ICON_ANCHOR_X = ability_bar_width + metrics.gap,
+		ABILITY_ICON_STEP = metrics.width + metrics.gap,
 		ABILITY_ICON_SIZE = metrics.width,
 		ABILITY_ICON_OVERLAP = metrics.overlap,
 		ABILITY_ICON_ENTER_DUR = ABILITY_ICON_ENTER_DUR,
