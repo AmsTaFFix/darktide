@@ -921,7 +921,9 @@ local function compute_combat_ability_cooldown_state(ability_extension, buff_ext
 		cooldown_progress = state.uses_charges and 1 or 0
 	end
 
-	local pause_cooldown_settings = ability_extension:ability_pause_cooldown_settings(ability_id)
+	-- Patch 1.14 renamed ability_pause_cooldown_settings to ability_pause_resource_regen_settings
+	local pause_settings_getter = ability_extension.ability_pause_resource_regen_settings or ability_extension.ability_pause_cooldown_settings
+	local pause_cooldown_settings = pause_settings_getter and pause_settings_getter(ability_extension, ability_id)
 
 	if pause_cooldown_settings and buff_extension then
 		local duration_tracking_buff = pause_cooldown_settings.duration_tracking_buff
