@@ -4,6 +4,8 @@ All notable changes to this unofficial reupload of Division HUD are documented h
 
 ## [Unreleased]
 
+## 1.12.0 — 2026-12-13
+
 ### Added
 - A Sister's second combat ability (taken in the blitz slot instead of a grenade) gets its own ability icon next to the first, with its own cooldown state.
 

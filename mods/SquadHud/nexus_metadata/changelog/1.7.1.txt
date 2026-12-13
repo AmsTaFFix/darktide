@@ -1,0 +1,1 @@
+Fixed a Hive Scum's running stance (Focus or Punk Rage) not showing its remaining duration in the ability badge after game patch 1.14.

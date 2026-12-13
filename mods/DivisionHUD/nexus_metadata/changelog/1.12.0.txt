@@ -1,0 +1,4 @@
+Fixed the "attempt to call method 'ability_pause_cooldown_settings' (a nil value)" crash on entering a mission after game patch 1.14, which renamed that method.
+Added an ability icon for a Sister's second combat ability (taken in the blitz slot instead of a grenade), next to the first, with its own cooldown state.
+Fixed a Sister's blitz box showing a meaningless grenade icon with a 00 count. It is now hidden for her, as in vanilla.
+Fixed a Sister's ability bar and icon looking on cooldown while she had enough faith to use the ability. Each ability is now ready once the shared pool covers its own cost.

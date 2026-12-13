@@ -4,6 +4,8 @@ All notable changes to this unofficial reupload of Squad HUD are documented here
 
 ## [Unreleased]
 
+## 1.7.1 — 2026-12-13
+
 ### Fixed
 - A Hive Scum's running stance (Focus or Punk Rage) no longer showed its remaining duration in the ability badge after game patch 1.14, which renamed the setting the panel reads it from.
 

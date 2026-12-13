@@ -29,6 +29,7 @@ It can auto-show or hide with the camera perspective, drift dynamically with vie
 [b][size=3]Abilities[/size][/b]
 [list]
 [*]Combat ability icon plus cooldown / ready timer.[/*]
+[*]A Sister with two combat abilities gets a second ability icon next to the first.[/*]
 [/list]
 [b][size=3]Enemy target, threats and alerts[/size][/b]
 [list]
