@@ -858,7 +858,39 @@ end
 
 -- Darktide 1.13.0 replaced ability cooldowns with a regenerating resource. This is the vanilla HUD's progress
 -- towards the next charge: 1 while every charge is ready, so a recharging extra charge still counts as cooldown.
+-- Abilities paid from a shared resource pool (the Sister's two abilities share one) are ready once the pool covers
+-- their own cost, so their progress is remaining / cost. Mirrors vanilla's
+-- HudElementPlayerAbility._shared_resource_cost_progress; nil when the ability doesn't work that way.
+local function shared_resource_cost_progress(ability_extension, ability_id)
+	local equipped_abilities = ability_extension:equipped_abilities()
+	local ability = equipped_abilities and equipped_abilities[ability_id]
+
+	if not ability or not ability.show_ability_resource_bar or ability.usage_cost_type ~= "resource" then
+		return nil
+	end
+
+	local cost = ability_extension:get_ability_resource_cost_per_use(ability_id)
+
+	if type(cost) ~= "number" or cost <= 0 then
+		return nil
+	end
+
+	local remaining_resource = ability_extension:remaining_ability_resource(ability_extension:get_target_ability_resource_pool(ability_id))
+
+	if type(remaining_resource) ~= "number" then
+		return nil
+	end
+
+	return math.clamp(remaining_resource / cost, 0, 1)
+end
+
 local function ability_resource_regen_progress(ability_extension, ability_id)
+	local shared_progress = shared_resource_cost_progress(ability_extension, ability_id)
+
+	if shared_progress then
+		return shared_progress
+	end
+
 	local progress = ability_extension:get_ability_resource_regen_progress(ability_id)
 
 	-- nil for an unknown usage cost type, NaN for an empty resource pool

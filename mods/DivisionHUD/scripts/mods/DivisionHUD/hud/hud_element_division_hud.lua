@@ -1382,6 +1382,10 @@ HudElementDivisionHUD._update_right_slot_grid = function(self, player_unit, widg
 		local widget = widgets[name]
 		local entry = row[i]
 
+		if entry and entry.hidden then
+			entry = nil
+		end
+
 		if not widget or not entry then
 			if widget then
 				widget.content.visible = false

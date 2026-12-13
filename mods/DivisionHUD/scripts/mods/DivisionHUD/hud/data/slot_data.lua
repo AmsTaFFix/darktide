@@ -288,6 +288,9 @@ local function resolve_weapon_handler_slot(slot_id, settings, extensions)
 			has_equipment = weapon_name ~= nil and weapon_name ~= "not_equipped",
 			weapon_template = weapon_template,
 			item = item,
+			-- A second combat ability in the blitz slot (the Sister) is shown as an ability icon, not a blitz box;
+			-- vanilla leaves it out of its throwable row by the same flag.
+			hidden = grenade_ability ~= nil and grenade_ability.show_in_ability_hud == true,
 		}
 	end
 

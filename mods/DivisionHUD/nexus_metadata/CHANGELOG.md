@@ -4,7 +4,12 @@ All notable changes to this unofficial reupload of Division HUD are documented h
 
 ## [Unreleased]
 
+### Added
+- A Sister's second combat ability (taken in the blitz slot instead of a grenade) gets its own ability icon next to the first, with its own cooldown state.
+
 ### Fixed
+- A Sister's blitz box showed a meaningless grenade icon with a 00 count; it is now hidden for her, as in vanilla.
+- A Sister's ability bar and icon looked on cooldown while she had enough faith to use the ability. Each ability is now ready once the shared pool covers its own cost, as in vanilla.
 - Division HUD crashed on entering a mission with "attempt to call method 'ability_pause_cooldown_settings' (a nil value)" after game patch 1.14, which renamed that method. The combat-ability bar now reads the renamed method.
 
 ## 1.11.0 — 2026-10-30
