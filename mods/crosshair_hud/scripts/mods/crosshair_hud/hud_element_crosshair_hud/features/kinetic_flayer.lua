@@ -68,8 +68,8 @@ function feature.create_widget_definitions()
         material_values = {
           icon = "content/ui/textures/icons/buffs/hud/psyker/psyker_2_tier_5_name_3",
           gradient_map = "content/ui/textures/color_ramps/talent_blitz",
-          frame = "content/ui/textures/frames/talents/circular_frame",
-          icon_mask = "content/ui/textures/frames/talents/circular_frame_mask"
+          frame = "content/ui/textures/frames/talents/nodes/circular_frame",
+          icon_mask = "content/ui/textures/frames/talents/nodes/circular_frame_mask"
         }
       },
     }

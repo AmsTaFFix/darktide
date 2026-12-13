@@ -77,8 +77,8 @@ function feature.create_widget_definitions()
           intensity = -0.25,
           gradient_map = "content/ui/textures/color_ramps/talent_keystone",
           icon = "content/ui/textures/icons/talents/psyker/psyker_keystone_warp_syphon",
-          frame = "content/ui/textures/frames/talents/circular_frame",
-          icon_mask = "content/ui/textures/frames/talents/circular_frame_mask"
+          frame = "content/ui/textures/frames/talents/nodes/circular_frame",
+          icon_mask = "content/ui/textures/frames/talents/nodes/circular_frame_mask"
         },
         offset = { 0, 0, 0 }
       },
