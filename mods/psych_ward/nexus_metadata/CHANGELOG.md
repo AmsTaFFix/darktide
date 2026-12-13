@@ -4,6 +4,8 @@ All notable changes to this bugfix reupload of Psych Ward are documented here. B
 
 ## [Unreleased]
 
+## 1.9.1 - 2026-12-13
+
 ### Fixed
 
 - Exiting the Psykhanium (Meat Grinder) no longer crashes with `managers.lua: attempt to index local 'manager' (a nil value)` after the Havoc board was opened from Character Select earlier in the session.

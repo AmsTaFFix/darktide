@@ -1,0 +1,1 @@
+Fixed a crash when exiting the Psykhanium (Meat Grinder) after the Havoc board was opened from Character Select earlier in the session
