@@ -200,6 +200,15 @@ local function equipped_abilities(ability_extension)
 end
 
 local function grenade_hud_icon(player, inventory_component, visual_loadout_extension, ability_extension)
+	local equipped = equipped_abilities(ability_extension)
+	local equipped_grenade_ability = equipped and equipped[GRENADE_ABILITY_ID]
+
+	-- A second combat ability occupying the blitz slot (e.g. the Sister archetype) gets its own ability
+	-- badge instead (see ability_runtime.lua grenade_ability_state) -- this box never shows for it.
+	if equipped_grenade_ability and equipped_grenade_ability.show_in_ability_hud then
+		return nil
+	end
+
 	local hud_icon = item_hud_icon_from_slot(inventory_component, visual_loadout_extension, GRENADE_ABILITY_SLOT_NAME)
 
 	if hud_icon then
@@ -212,8 +221,7 @@ local function grenade_hud_icon(player, inventory_component, visual_loadout_exte
 		return hud_icon
 	end
 
-	local abilities = equipped_abilities(ability_extension)
-	local ability = abilities and abilities[GRENADE_ABILITY_ID]
+	local ability = equipped_grenade_ability
 	local inventory_item_name = ability and ability.inventory_item_name
 
 	hud_icon = hud_icon_from_master_item_name(inventory_item_name)

@@ -4,8 +4,13 @@ All notable changes to this unofficial reupload of Squad HUD are documented here
 
 ## [Unreleased]
 
+### Added
+- A Sister with two combat abilities gets one wider, split ability badge: the left part shows her first ability and the right part her second, each with its own cooldown fill and ready glow. Panels of every other class look the same as before.
+
 ### Fixed
-- Blank white square instead of a blitz icon in the teammate panel when a Sister takes a second combat ability in the blitz slot instead of a grenade; shows the same generic icon the vanilla team panel falls back to.
+- Blank white square instead of a blitz icon in the teammate panel when a Sister takes a second combat ability in the blitz slot instead of a grenade. The blitz box is now hidden for her, as in vanilla, and the ability is shown in the badge instead.
+- A Sister's ability looked on cooldown while she had enough faith to use it. Each ability is now ready once the shared pool covers its own cost, as in vanilla.
+- A Sister with only her second ability picked (the first slot still empty) showed no ability badge; that ability now takes the normal full-size badge.
 
 ## 1.6.1 — 2026-11-03
 

@@ -1171,24 +1171,31 @@ end
 -- destroyed in immediate mode) and keeps that texture reference alive until the whole widget is torn down -- long
 -- after the texture's own package (profile/mission-specific, not one of the packages this mod pins) has unloaded.
 -- Release it explicitly whenever a panel stops showing an ability so the reference doesn't outlive the texture.
-local function release_ability_icon_material(widget, ui_renderer)
+local function release_ability_icon_material(widget, ui_renderer, style_id)
 	if not widget or not ui_renderer then
 		return
 	end
 
+	style_id = style_id or "ability_icon"
+
 	for _, pass in ipairs(widget.passes) do
-		if pass.style_id == "ability_icon" and pass.data.material then
+		if pass.style_id == style_id and pass.data.material then
 			UIPasses[pass.pass_type].destroy(pass, ui_renderer, widget)
 		end
 	end
 end
 
-local function apply_ability_state(widget, ui_renderer, style, ability_state)
-	local icon_style = style.ability_icon
+local function apply_ability_state(widget, ui_renderer, style, ability_state, suffix)
+	suffix = suffix or ""
+
+	local icon_style_id = "ability_icon" .. suffix
+	local frame_style_id = "ability_frame" .. suffix
+	local glow_style_id = "ability_glow" .. suffix
+	local icon_style = style[icon_style_id]
 	local material_values = icon_style and icon_style.material_values
 
 	if not ability_state then
-		release_ability_icon_material(widget, ui_renderer)
+		release_ability_icon_material(widget, ui_renderer, icon_style_id)
 	end
 
 	if material_values then
@@ -1196,17 +1203,17 @@ local function apply_ability_state(widget, ui_renderer, style, ability_state)
 	end
 
 	if ability_state and ability_state.state == "cooldown" then
-		apply_color(style.ability_icon.color, COLOR_ABILITY_COOLDOWN_ICON)
-		apply_color(style.ability_frame.color, COLOR_ABILITY_COOLDOWN_FRAME)
-		apply_color(style.ability_glow.color, COLOR_ABILITY_COOLDOWN_GLOW)
+		apply_color(style[icon_style_id].color, COLOR_ABILITY_COOLDOWN_ICON)
+		apply_color(style[frame_style_id].color, COLOR_ABILITY_COOLDOWN_FRAME)
+		apply_color(style[glow_style_id].color, COLOR_ABILITY_COOLDOWN_GLOW)
 	elseif ability_state and ability_state.state == "active" then
-		apply_color(style.ability_icon.color, COLOR_ABILITY_ICON)
-		apply_color(style.ability_frame.color, COLOR_ABILITY_FRAME)
-		apply_color(style.ability_glow.color, COLOR_ABILITY_GLOW)
+		apply_color(style[icon_style_id].color, COLOR_ABILITY_ICON)
+		apply_color(style[frame_style_id].color, COLOR_ABILITY_FRAME)
+		apply_color(style[glow_style_id].color, COLOR_ABILITY_GLOW)
 	else
-		apply_color(style.ability_icon.color, COLOR_ABILITY_ICON)
-		apply_color(style.ability_frame.color, COLOR_ABILITY_FRAME)
-		apply_color(style.ability_glow.color, COLOR_ABILITY_READY_GLOW)
+		apply_color(style[icon_style_id].color, COLOR_ABILITY_ICON)
+		apply_color(style[frame_style_id].color, COLOR_ABILITY_FRAME)
+		apply_color(style[glow_style_id].color, COLOR_ABILITY_READY_GLOW)
 	end
 end
 
@@ -1252,7 +1259,8 @@ end
 
 local function apply_empty_panel(widget, ui_renderer)
 	set_panel_visible(widget, false)
-	release_ability_icon_material(widget, ui_renderer)
+	release_ability_icon_material(widget, ui_renderer, "ability_icon")
+	release_ability_icon_material(widget, ui_renderer, "ability_icon_2")
 end
 
 local function apply_layout_settings(self, widgets_by_name)
@@ -1805,6 +1813,13 @@ local function apply_player_panel(self, widget, local_player, player, extensions
 	local is_bad_status = status ~= "alive" and status ~= "luggable"
 	local player_unit = PlayerDataRuntime.player_unit(player)
 	local ability_state = AbilityRuntime.combat_ability_state(player_unit, player)
+	local second_ability_state = AbilityRuntime.grenade_ability_state(player_unit, player)
+
+	-- The Sister can leave either slot on vanilla's icon-less placeholder ability: whichever real ability is
+	-- left takes the main (full-size) badge, and the small pair is only used when both slots are real.
+	if not ability_state then
+		ability_state, second_ability_state = second_ability_state, nil
+	end
 	local inventory_icons = InventoryRuntime.icons(player, extensions, status, t)
 	local is_local_player = local_player == player
 	local is_teammate = not is_local_player
@@ -1962,6 +1977,8 @@ local function apply_player_panel(self, widget, local_player, player, extensions
 	content.relation_status = relation_status
 	content.ability_icon_visible = show_ability_icon and ability_state ~= nil and vitals_ability_reveal > 0.001 and not hide_vitals
 	content.ability_progress = ability_state and ability_state.progress or 1
+	content.ability_icon_visible_2 = show_ability_icon and second_ability_state ~= nil and vitals_ability_reveal > 0.001 and not hide_vitals
+	content.ability_progress_2 = second_ability_state and second_ability_state.progress or 1
 	content.grenade_icon = grenade_icon
 	content.ammo_icon = ammo_icon
 	content.pocketable_icon = pocketable_icon
@@ -1983,17 +2000,44 @@ local function apply_player_panel(self, widget, local_player, player, extensions
 	end
 
 	apply_ability_state(widget, ui_renderer, style, hub_strip_squad_loadout_ui and nil or ability_state)
+	apply_ability_state(widget, ui_renderer, style, hub_strip_squad_loadout_ui and nil or second_ability_state, "_2")
 
 	local ability_slide_offset = (1 - vitals_ability_reveal) * VITALS_REVEAL_ABILITY_SLIDE_OFFSET
+
+	-- Split badge only while both abilities are shown (the Sister with two real abilities): the first badge
+	-- keeps just its left part, the second (already positioned/sized as the right part) fills the other side.
+	-- Everyone else keeps the whole single badge.
+	local split_badge = content.ability_icon_visible and content.ability_icon_visible_2
+	local icon_uv = split_badge and DefinitionSettings.ability_split_icon_uv or 1
+	local frame_uv = split_badge and DefinitionSettings.ability_split_frame_uv or 1
+	local icon_width = split_badge and DefinitionSettings.ability_split_icon_part_width or DefinitionSettings.ability_icon_size
+	local frame_width = split_badge and DefinitionSettings.ability_split_frame_part_width or DefinitionSettings.ability_icon_frame_size
+
+	-- Each part's glow is cut at the seam like its frame, so it lights up for its own ability only.
+	style.ability_icon.size[1] = icon_width
+	style.ability_frame.size[1] = frame_width
+	style.ability_glow.size[1] = frame_width
+	style.ability_icon.uvs[2][1] = icon_uv
+	style.ability_frame.uvs[2][1] = frame_uv
+	style.ability_glow.uvs[2][1] = frame_uv
+	style.ability_icon_2.uvs[1][1] = 1 - DefinitionSettings.ability_split_icon_uv
+	style.ability_frame_2.uvs[1][1] = 1 - DefinitionSettings.ability_split_frame_uv
+	style.ability_glow_2.uvs[1][1] = 1 - DefinitionSettings.ability_split_frame_uv
 
 	style.ability_icon.offset[1] = DefinitionSettings.ability_icon_x - ability_slide_offset
 	style.ability_frame.offset[1] = DefinitionSettings.ability_icon_frame_x - ability_slide_offset
 	style.ability_glow.offset[1] = DefinitionSettings.ability_icon_frame_x - ability_slide_offset
+	style.ability_icon_2.offset[1] = DefinitionSettings.ability_split_right_icon_x - ability_slide_offset
+	style.ability_frame_2.offset[1] = DefinitionSettings.ability_split_right_frame_x - ability_slide_offset
+	style.ability_glow_2.offset[1] = DefinitionSettings.ability_split_right_frame_x - ability_slide_offset
 
 	if vitals_ability_reveal < 0.999 then
 		style.ability_icon.color[1] = math.floor((style.ability_icon.color[1] or 255) * vitals_ability_reveal + 0.5)
 		style.ability_frame.color[1] = math.floor((style.ability_frame.color[1] or 255) * vitals_ability_reveal + 0.5)
 		style.ability_glow.color[1] = math.floor((style.ability_glow.color[1] or 255) * vitals_ability_reveal + 0.5)
+		style.ability_icon_2.color[1] = math.floor((style.ability_icon_2.color[1] or 255) * vitals_ability_reveal + 0.5)
+		style.ability_frame_2.color[1] = math.floor((style.ability_frame_2.color[1] or 255) * vitals_ability_reveal + 0.5)
+		style.ability_glow_2.color[1] = math.floor((style.ability_glow_2.color[1] or 255) * vitals_ability_reveal + 0.5)
 	end
 
 	local grenade_value_layout = GrenadeValue.apply(self, player_key, content, style, visible_inventory_icons, grenade_icon_color, ui_renderer, t, force_changed_values_visible)
@@ -2133,7 +2177,8 @@ HudElementSquadHud.update = function(self, dt, t, ui_renderer, render_settings, 
 			local widget = widgets_by_name["panel_" .. i]
 
 			set_panel_visible(widget, false)
-			release_ability_icon_material(widget, ui_renderer)
+			release_ability_icon_material(widget, ui_renderer, "ability_icon")
+			release_ability_icon_material(widget, ui_renderer, "ability_icon_2")
 		end
 
 		ExpandedViewRuntime.reset(self)
