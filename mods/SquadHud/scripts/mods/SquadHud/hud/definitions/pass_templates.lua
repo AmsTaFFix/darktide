@@ -66,9 +66,16 @@ function M.text_pass(settings, style_id, value_id, font_size, offset, size, colo
 	}
 end
 
-function M.ability_texture_pass(settings, style_id, material, offset, size, color, material_values)
+function M.ability_texture_pass(settings, style_id, material, offset, size, color, material_values, content_key_suffix)
+	content_key_suffix = content_key_suffix or ""
+
+	local progress_key = "ability_progress" .. content_key_suffix
+	local visible_key = "ability_icon_visible" .. content_key_suffix
+
 	return {
-		pass_type = "texture",
+		-- texture_uv (not texture) so a badge can be drawn as just its left or right half when two abilities share
+		-- one split badge; the full-badge case keeps uvs at the whole 0..1 range.
+		pass_type = "texture_uv",
 		value = material,
 		style_id = style_id,
 		style = {
@@ -77,15 +84,19 @@ function M.ability_texture_pass(settings, style_id, material, offset, size, colo
 			material_values = material_values,
 			size = size,
 			offset = offset,
+			uvs = {
+				{ 0, 0 },
+				{ 1, 1 },
+			},
 			color = M.clone_color(color),
 		},
 		change_function = function(content, style)
 			if style.material_values then
-				style.material_values.progress = content.ability_progress or 1
+				style.material_values.progress = content[progress_key] or 1
 			end
 		end,
 		visibility_function = function(content)
-			return content.visible == true and content.ability_icon_visible == true
+			return content.visible == true and content[visible_key] == true
 		end,
 	}
 end

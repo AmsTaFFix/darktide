@@ -105,6 +105,20 @@ S.inventory_value = {
 S.ability_icon_y = S.toughness_bar_bottom_y - S.ability_icon_size - 2
 S.ability_icon_frame_y = S.ability_icon_y - S.ability_icon_frame_padding
 S.ability_icon_frame_x = S.ability_icon_x - S.ability_icon_frame_padding
+
+-- Split badge, for a second combat ability occupying the blitz slot (e.g. the Sister archetype): one wider badge,
+-- left part showing the first ability, right part the second, joined seamlessly. Each part shows
+-- ability_split_share of its own badge (more than half, so each glyph stays readable). The left edge stays where
+-- the single badge's is and the badge grows right, into the free space before the class icon, so name/bars never
+-- move.
+S.ability_split_share = 0.7
+S.ability_split_icon_part_width = S.ability_icon_size * S.ability_split_share
+S.ability_split_frame_part_width = S.ability_icon_frame_padding + S.ability_split_icon_part_width
+S.ability_split_icon_uv = S.ability_split_share
+S.ability_split_frame_uv = S.ability_split_frame_part_width / S.ability_icon_frame_size
+S.ability_split_right_icon_x = S.ability_icon_x + S.ability_split_icon_part_width
+S.ability_split_right_frame_x = S.ability_split_right_icon_x
+
 S.health_segment_gap = 3
 S.default_revive_duration = 3
 S.root_height = S.panel_height * S.max_players + S.panel_gap * (S.max_players - 1)
