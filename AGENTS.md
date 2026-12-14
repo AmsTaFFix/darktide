@@ -8,7 +8,9 @@ Personal Darktide mod workspace. The mods under `mods/` are **vendored forks of 
 - `SquadHud` — fork of the Squad HUD mod by **rrmllnv** (`github.com/rrmllnv/darktide-mods`, Nexus mod 844), reviving it after the author went inactive. The bundled patch 1.13 fix is a community fix by **LucLeto**, vendored as-is; there is no upstream PR for it yet.
 - `DivisionHUD` — fork of the Division HUD mod by **rrmllnv** (`github.com/rrmllnv/darktide-mods`, Nexus mod 813), the Division-style combat HUD, reuploaded as an unofficial build. The community fixes are by **LucLeto** (same fixer as SquadHud), vendored as-is; there is no upstream PR for it yet.
 
-Consequence for agents on those four: **keep diffs minimal and upstream-mergeable.** Fix the bug and stop — no restyling, no refactors, no renames, no "while I'm here" cleanup. A smaller diff merges faster upstream.
+Consequence for agents on `psych_ward`, `SquadHud`, and `DivisionHUD`: **keep diffs minimal and upstream-mergeable.** Fix the bug and stop — no restyling, no refactors, no renames, no "while I'm here" cleanup. A smaller diff merges faster upstream.
+
+`crosshair_hud` is the exception: treat it as **our own continued development**, as if the upstream author will never return. New features are welcome, and bugfixes should be done properly (fix the root cause, refactor the surrounding code if that is the right fix) rather than kept artificially minimal. Ordinary feature-development judgment applies, same as `DuelingSwordSpeedTech`; the in-tree feature pattern (`hud_element_crosshair_hud/features/<name>.lua` + settings group + localization) is the default shape for new indicators.
 
 - `DuelingSwordSpeedTech` — our **own** mod, not a vendored fork: derived from ImperialSkoom's `SprintKnifeHeavy` (Nexus mod 799), retargeted at the Dueling Sword (`combatsword_p3` family) instead of the Combat Knife. No upstream to stay mergeable with, so the minimal-diff rule above doesn't bind it — ordinary feature-development judgment applies instead.
 
@@ -210,7 +212,7 @@ Unreleased work accumulates under a `## [Unreleased]` section pinned at the very
 How a non-trivial tracked change gets made here: **issue → worktree branch → PR → gated merge.**
 Applies to new features and standalone fixes alike. This governs *process*; the upstream-diff
 hygiene from "What this repo is" still governs *mod code content* (keep the diff minimal and
-upstream-mergeable). Trivial repo chores — a docs typo, a metadata tweak — may skip the ceremony
+upstream-mergeable, except `crosshair_hud`, which is developed freely). Trivial repo chores — a docs typo, a metadata tweak — may skip the ceremony
 at the user's discretion.
 
 Turnkey helpers wrap steps 1–2 and 4–5: `tools/new-task.ps1` (`make task`) and
