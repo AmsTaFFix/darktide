@@ -38,16 +38,13 @@ local BAR_THICKNESS_ACTIVE = 0.016
 local BAR_OUTLINE = 0.012
 local ARC_OUTLINE = 0.0027
 -- The material lays its arc out from the bottom of the circle (0) through the right (0.5) to the
--- top (1), and fills it from the bottom end. The indicator is two such arcs, the second mirrored
--- through its uvs, meeting under the crosshair: a short bottom arc that fills from the centre out,
--- clear of the health/toughness gauges on the sides.
-local ARC_GAP = 0.03 -- the arc end cap reaches ~0.03 past arc_bottom: the halves just meet
-local ARC_HALF_SIZE = 0.1
-local ARC_TOP = ARC_GAP + ARC_HALF_SIZE
-local ARC_BOTTOM = ARC_GAP
-local UVS_RIGHT = { { 0, 0 }, { 1, 1 } }
-local UVS_LEFT = { { 1, 0 }, { 0, 1 } }
-local ARC_SIDES = { "_left", "_right" }
+-- top (1). The pass is rotated a quarter turn so an arc centred on 0.5 sits straight under the
+-- crosshair as one continuous piece, clear of the health/toughness gauges on the sides.
+local ARC_ROTATION = -math.pi / 2
+local ARC_CENTER = 0.5
+local ARC_HALF_SIZE = 0.13
+local ARC_TOP = ARC_CENTER + ARC_HALF_SIZE
+local ARC_BOTTOM = ARC_CENTER - ARC_HALF_SIZE
 
 local TRACK_FILL_OPACITY = 0.15
 local TRACK_OUTLINE_OPACITY = 0.35
@@ -75,17 +72,18 @@ local function _color_from_setting(setting_id, fallback)
   return color_func and color_func(255, true) or fallback
 end
 
-local function _arc_pass(style_id, uvs, z, opacity_fill, opacity_outline)
+local function _arc_pass(style_id, z, opacity_fill, opacity_outline)
   return {
-    pass_type = "texture_uv",
+    pass_type = "rotated_texture",
     value = BAR_MATERIAL,
     style_id = style_id,
     style = {
+      angle = ARC_ROTATION,
+      pivot = {}, -- filled with the drawn size's centre on first draw
       horizontal_alignment = "center",
       vertical_alignment = "center",
       offset = { 0, 0, z },
       size = { BAR_SIZE, BAR_SIZE },
-      uvs = table.clone(uvs),
       color = UIHudSettings.color_tint_main_1,
       material_values = {
         amount = 1,
@@ -119,15 +117,13 @@ feature.scenegraph_definition = {
 }
 
 function feature.create_widget_definitions()
-  -- The arc's centre sits ~0.29 * BAR_SIZE under the crosshair; the timer goes just below it.
-  local timer_offset_y = BAR_SIZE * 0.29 + 20 * weapon_special_scale
+  -- The arc sits ~0.25 * BAR_SIZE under the crosshair; the timer goes just below it.
+  local timer_offset_y = BAR_SIZE * 0.25 + 26 * weapon_special_scale
 
   return {
     [feature_name] = UIWidget.create_definition({
-      _arc_pass("track_left", UVS_LEFT, 1, TRACK_FILL_OPACITY, TRACK_OUTLINE_OPACITY),
-      _arc_pass("track_right", UVS_RIGHT, 1, TRACK_FILL_OPACITY, TRACK_OUTLINE_OPACITY),
-      _arc_pass("fill_left", UVS_LEFT, 2, FILL_OPACITY, OUTLINE_OPACITY),
-      _arc_pass("fill_right", UVS_RIGHT, 2, FILL_OPACITY, OUTLINE_OPACITY),
+      _arc_pass("track", 1, TRACK_FILL_OPACITY, TRACK_OUTLINE_OPACITY),
+      _arc_pass("fill", 2, FILL_OPACITY, OUTLINE_OPACITY),
       {
         pass_type = "text",
         value = "",
@@ -294,18 +290,15 @@ function feature.update(parent, dt)
     thickness = BAR_THICKNESS + ready_pulse * READY_PULSE_THICKNESS
   end
 
-  for i = 1, #ARC_SIDES do
-    local side = ARC_SIDES[i]
-    local fill_values = style["fill" .. side].material_values
-    local track_values = style["track" .. side].material_values
+  local fill_values = style.fill.material_values
+  local track_values = style.track.material_values
 
-    fill_values.amount = fraction
-    fill_values.SizeThicknessOutline[2] = thickness
-    _apply_color(fill_values, color, intensity)
+  fill_values.amount = fraction
+  fill_values.SizeThicknessOutline[2] = thickness
+  _apply_color(fill_values, color, intensity)
 
-    track_values.SizeThicknessOutline[2] = thickness
-    _apply_color(track_values, UIHudSettings.color_tint_main_4, 1)
-  end
+  track_values.SizeThicknessOutline[2] = thickness
+  _apply_color(track_values, UIHudSettings.color_tint_main_4, 1)
 
   -- Mark dirty like the vanilla crosshair bars do, so retained-mode draws pick up the new material values.
   widget.dirty = true
