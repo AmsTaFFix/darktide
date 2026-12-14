@@ -617,6 +617,56 @@ return {
         }
       },
 
+      --- Weapon Special ---
+      {
+        setting_id = "options_weapon_special",
+        type = "group",
+        sub_widgets = {
+          {
+            setting_id = "display_weapon_special_indicator",
+            type = "checkbox",
+            default_value = true,
+            sub_widgets = {
+              {
+                setting_id = "weapon_special_display_timer",
+                type = "checkbox",
+                default_value = true
+              },
+              {
+                setting_id = "weapon_special_hide_when_ready",
+                type = "checkbox",
+                default_value = false
+              },
+              {
+                setting_id = "weapon_special_color_ready",
+                title = "weapon_special_color_ready",
+                type = "dropdown",
+                default_value = "terminal_text_header",
+                options = get_color_options()
+              },
+              {
+                setting_id = "weapon_special_color_active",
+                title = "weapon_special_color_active",
+                type = "dropdown",
+                default_value = "light_sky_blue",
+                options = get_color_options()
+              },
+              {
+                setting_id = "weapon_special_color_recharging",
+                title = "weapon_special_color_recharging",
+                type = "dropdown",
+                default_value = "ui_orange_light",
+                options = get_color_options()
+              },
+              create_shadow_setting("weapon_special"),
+              create_scale_setting("weapon_special"),
+              create_coordinate_setting("weapon_special", "x", 0),
+              create_coordinate_setting("weapon_special", "y", 0)
+            }
+          }
+        }
+      },
+
       --- Reload ---
       {
         setting_id = "options_reload",

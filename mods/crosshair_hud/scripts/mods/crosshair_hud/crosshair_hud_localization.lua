@@ -577,6 +577,46 @@ local localizations = {
     ["zh-cn"] = "隐藏动能剥皮者增益图标",
     ru = "Скрыть значок баффа Кинетического истребителя",
   },
+  options_weapon_special = {
+    en = "Weapon Special Settings",
+    ru = "Настройки особого действия оружия",
+  },
+  display_weapon_special_indicator = {
+    en = "Display Weapon Special Indicator",
+    ru = "Показывать индикатор особого действия",
+  },
+  display_weapon_special_indicator_description = {
+    en = "Arc under the crosshair for activated weapon specials (Power Mauls, Power Swords, chain weapons): ready, active (next hit triggers it) and recharging.",
+    ru = "Дуга под прицелом для активируемых особых действий оружия (силовые молоты, силовые мечи, цепное оружие): готово, активно (следующий удар сработает) и перезарядка.",
+  },
+  weapon_special_display_timer = {
+    en = "Display Timer",
+    ru = "Показывать таймер",
+  },
+  weapon_special_display_timer_description = {
+    en = "Seconds left while the special is active or recharging.",
+    ru = "Сколько секунд осталось, пока действие активно или перезаряжается.",
+  },
+  weapon_special_hide_when_ready = {
+    en = "Hide When Ready",
+    ru = "Скрывать, когда готово",
+  },
+  weapon_special_hide_when_ready_description = {
+    en = "Only show the indicator while the special is active or recharging. Weapons without a cooldown are only shown while active regardless.",
+    ru = "Показывать индикатор только пока действие активно или перезаряжается. Оружие без перезарядки и так показывается только в активном состоянии.",
+  },
+  weapon_special_color_ready = {
+    en = "Ready Color",
+    ru = "Цвет: готово",
+  },
+  weapon_special_color_active = {
+    en = "Active Color",
+    ru = "Цвет: активно",
+  },
+  weapon_special_color_recharging = {
+    en = "Recharging Color",
+    ru = "Цвет: перезарядка",
+  },
   move_independently = {
     en = "Move Independently",
     ["zh-cn"] = "独立移动",
