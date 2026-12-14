@@ -5,7 +5,7 @@ All notable changes to this bugfix reupload of Crosshair HUD are documented here
 ## [Unreleased]
 
 ### Added
-- Weapon special indicator: a short arc under the crosshair for activated weapon specials. Ogryn Power Maul and Power Mauls show when the charge is ready, when it is active (next hit explodes, with a countdown) and how long the recharge has left. Power swords and chain weapons show the active window. Colors, timer, position and scale are configurable under "Weapon Special Settings".
+- Weapon special indicator: a short arc under the crosshair for activated weapon specials. Ogryn Power Maul and Power Mauls show when the charge is ready, when it is active (next hit explodes, with a countdown) and how long the recharge has left. Power swords and chain weapons show the active window. Colors, timer, position and scale are configurable under "Weapon Special Settings", and the arc can be dragged freely with Custom HUD.
 
 ## 2.0.7 — 2026-12-13
 
