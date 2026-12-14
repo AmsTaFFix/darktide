@@ -32,6 +32,11 @@ local feature = {
 local BAR_MATERIAL = "content/ui/materials/effects/forcesword_bar"
 local FILL_TEXTURE = "content/ui/textures/masks/square"
 local BAR_SIZE = 400 * weapon_special_scale
+-- The material needs a BAR_SIZE square centred on the crosshair, but only a small arc under it is
+-- visible. The scenegraph node hugs that arc + timer instead (so Custom HUD shows a box you can
+-- actually grab), and the square is drawn offset back up to the crosshair from it.
+local NODE_SIZE = { BAR_SIZE * 0.28, BAR_SIZE * 0.11 }
+local NODE_OFFSET_Y = BAR_SIZE * 0.2775
 local BAR_RADIUS = 0.6
 local BAR_THICKNESS = 0.012
 local BAR_THICKNESS_ACTIVE = 0.016
@@ -82,7 +87,7 @@ local function _arc_pass(style_id, z, opacity_fill, opacity_outline)
       pivot = {}, -- filled with the drawn size's centre on first draw
       horizontal_alignment = "center",
       vertical_alignment = "center",
-      offset = { 0, 0, z },
+      offset = { 0, -NODE_OFFSET_Y, z },
       size = { BAR_SIZE, BAR_SIZE },
       color = UIHudSettings.color_tint_main_1,
       material_values = {
@@ -107,10 +112,10 @@ feature.scenegraph_definition = {
     parent = "screen",
     vertical_alignment = "center",
     horizontal_alignment = "center",
-    size = { BAR_SIZE, BAR_SIZE },
+    size = NODE_SIZE,
     position = {
       global_offset[1] + weapon_special_offset[1],
-      global_offset[2] + weapon_special_offset[2],
+      global_offset[2] + weapon_special_offset[2] + NODE_OFFSET_Y,
       55
     }
   }
@@ -118,7 +123,7 @@ feature.scenegraph_definition = {
 
 function feature.create_widget_definitions()
   -- The arc sits ~0.25 * BAR_SIZE under the crosshair; the timer goes just below it.
-  local timer_offset_y = BAR_SIZE * 0.25 + 26 * weapon_special_scale
+  local timer_offset_y = BAR_SIZE * 0.25 + 26 * weapon_special_scale - NODE_OFFSET_Y
 
   return {
     [feature_name] = UIWidget.create_definition({
