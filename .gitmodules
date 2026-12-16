@@ -14,3 +14,7 @@
 	path = 3rdparty/rrmllnv-Darktide-Mods
 	url = https://github.com/rrmllnv/darktide-mods.git
 	shallow = true
+[submodule "3rdparty/SyuanTsai-Darktide-Mods"]
+	path = 3rdparty/SyuanTsai-Darktide-Mods
+	url = https://github.com/SyuanTsai/Warhammer-40-000-DARKTIDE-Mods.git
+	shallow = true
