@@ -4,6 +4,8 @@ All notable changes to this unofficial reupload of Division HUD are documented h
 
 ## [Unreleased]
 
+## 1.12.2 — 2026-12-17
+
 ### Fixed
 - The blitz box showed a white square instead of an icon for the Hive Scum flash grenade, the Skitarii base servo skull and the Zealot throwing knives. It now reads the icon from the blitz itself and falls back to a grenade icon that still exists in the game. Fix found by malevhf, passed on by LucLeto.
 
