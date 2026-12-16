@@ -101,8 +101,8 @@ mod:hook(Items, "unequip_slots", function(func, unequip_slots)
   return promise
 end)
 
-mod:hook(TalentsService, "set_talents_v2", function(func, self, player, talent_info, specialization_talent_info)
-  local promise = func(self, player, talent_info, specialization_talent_info)
+mod:hook(TalentsService, "set_talents_v2", function(func, self, ...)
+  local promise = func(self, ...)
 
   if not _has_live_connection() then
     _resync_after(promise)
