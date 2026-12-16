@@ -1,5 +1,5 @@
 [size=4][b]Description[/b][/size]
-[color=#D4D4D8]This is an unofficial revival of [url=https://www.nexusmods.com/warhammer40kdarktide/mods/834]PlasmaBFG[/url] by [url=https://www.nexusmods.com/warhammer40kdarktide/users/5466865]ImperialSkoom[/url], who discontinued it and invited anyone to modify and reupload it. All credit for the mod goes to ImperialSkoom. This build keeps it working on the current game patch; see the changelog attached to each file for what changed.
+[color=#D4D4D8]PlasmaBFG - Continued is an unofficial continuation of [url=https://www.nexusmods.com/warhammer40kdarktide/mods/834]PlasmaBFG[/url] by [url=https://www.nexusmods.com/warhammer40kdarktide/users/5466865]ImperialSkoom[/url], who discontinued it and invited anyone to modify and reupload it. All credit for the mod goes to ImperialSkoom. This build keeps it working on the current game patch; see the changelog attached to each file for what changed.
 
 PlasmaBFG improves the Plasma Gun with smoother held-fire, an automatic empty-mag reload, and customizable weapon stats.
 

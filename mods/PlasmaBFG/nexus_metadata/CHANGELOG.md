@@ -4,6 +4,8 @@ All notable changes to this unofficial reupload of PlasmaBFG are documented here
 
 ## [Unreleased]
 
+## 1.0.21 — 2026-12-17
+
 ### Added
 - The heat level where the Plasma Gun vents automatically can be set again (Venting > Auto-Vent Heat %, 80-99%, default 99%). Automatic venting itself always stays on, because it is also what stops the gun from exploding.
 
