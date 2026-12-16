@@ -1,0 +1,1 @@
+Fixed a crash "player_husk_ability_extension.lua: not allowed to call on husk" on mission load when a teammate plays the Sister.

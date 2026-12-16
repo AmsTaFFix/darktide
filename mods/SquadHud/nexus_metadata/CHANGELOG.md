@@ -4,8 +4,10 @@ All notable changes to this unofficial reupload of Squad HUD are documented here
 
 ## [Unreleased]
 
+## 1.7.2 — 2026-12-16
+
 ### Fixed
-- Crash "player_husk_ability_extension.lua: not allowed to call on husk" mid-mission when a teammate plays the Sister.
+- Crash "player_husk_ability_extension.lua: not allowed to call on husk" on mission load when a teammate plays the Sister.
 
 ## 1.7.1 — 2026-12-13
 
