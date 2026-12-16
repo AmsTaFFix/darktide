@@ -3,7 +3,7 @@
 
 PlasmaBFG improves the Plasma Gun with smoother held-fire, an automatic empty-mag reload, and customizable weapon stats.
 
-[b]Want the Plasma Gun to never blow up in your face and vent heat on its own?[/b] Take a close look at [url=https://www.nexusmods.com/warhammer40kdarktide/mods/1057]No More Overloads - Psyker Peril Assist[/url] by Quoeiza. Despite the name it works on the Plasma Gun for any class: it blocks the braced shot at maximum heat so the gun can't self-detonate, and its automatic plasma venting holds the weapon special for you to vent heat when you are about to overheat. It pairs well with PlasmaBFG.[/color]
+PlasmaBFG already keeps the gun from exploding and vents heat on its own once it reaches the heat level you pick. If you want finer control over overheating, also take a close look at [url=https://www.nexusmods.com/warhammer40kdarktide/mods/1057]No More Overloads - Psyker Peril Assist[/url] by Quoeiza. Despite the name it works on the Plasma Gun for any class: it blocks the braced shot at maximum heat so the gun can't self-detonate, and its automatic plasma venting can stop the moment you attack or dodge.[/color]
 
 [size=4][b]Installation instructions[/b][/size]
 [color=#D4D4D8]1. Uninstall/disable the original [url=https://www.nexusmods.com/warhammer40kdarktide/mods/834]PlasmaBFG[/url] if you still have it.
@@ -15,6 +15,7 @@ PlasmaBFG improves the Plasma Gun with smoother held-fire, an automatic empty-ma
 [color=#D4D4D8][list]
 [*]Primary hold for sustained fire.[/*]
 [*]Automatic reload when the magazine runs empty.[/*]
+[*]Automatic venting at a heat level you choose (80-99%), so the gun never explodes in your face.[/*]
 [*]Customizable stat sliders for firing feel, ammo and damage.[/*]
 [*]Built specifically for the Plasma Gun.[/*]
 [/list]
