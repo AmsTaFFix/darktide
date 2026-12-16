@@ -5,7 +5,8 @@ local VALID_DEVICE_ITEM_NAMES = {
 	["content/items/devices/auspex_map"] = true,
 }
 
-local DEFAULT_GRENADE_FLAT_ICON = "content/ui/materials/icons/weapons/flat/grenade"
+-- The game's flat/grenade material no longer exists (renders as a white box); use a live throwable icon.
+local DEFAULT_GRENADE_FLAT_ICON = "content/ui/materials/icons/throwables/hud/small/party_grenade"
 local DEFAULT_POCKETABLE_ICON_AMMO = "content/ui/materials/icons/pocketables/hud/small/party_ammo_crate"
 local DEFAULT_STIM_ICON_HEAL = "content/ui/materials/icons/pocketables/hud/small/party_syringe_corruption"
 
@@ -31,6 +32,11 @@ local function slot_fallback_icon_for_slot(slot_id, settings)
 
 	if slot_id == "slot_pocketable" then
 		return DEFAULT_POCKETABLE_ICON_AMMO
+	end
+
+	-- Vanilla's default_icon for this slot is the removed flat/grenade material.
+	if slot_id == "slot_grenade_ability" then
+		return DEFAULT_GRENADE_FLAT_ICON
 	end
 
 	if settings and settings.default_icon then
@@ -116,7 +122,8 @@ local function resolve_team_player_panel_grenade_throwable_hud_icon(inventory_co
 		local ability_template_name = ability and ability.ability_template
 		local ability_template = ability_template_name and AbilityTemplates[ability_template_name]
 
-		hud_icon = ability_template and ability_template.hud_icon_small
+		-- Some blitzes (flash grenade, base servo skull, throwing knives) carry the icon only on the ability itself.
+		hud_icon = ability and ability.hud_icon_small or ability_template and ability_template.hud_icon_small
 	end
 
 	return hud_icon
