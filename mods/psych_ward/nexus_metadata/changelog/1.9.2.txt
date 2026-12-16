@@ -1,0 +1,1 @@
+Fixed Hive Scum Stimm Lab points never being saved, which left the Cartel Stim at its default 15s duration and 15s cooldown with no stat bonuses or penance progress

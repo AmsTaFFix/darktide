@@ -4,6 +4,8 @@ All notable changes to this bugfix reupload of Psych Ward are documented here. B
 
 ## [Unreleased]
 
+## 1.9.2 - 2026-12-17
+
 ### Fixed
 
 - Hive Scum: points spent in the Stimm Lab are saved again. Before, they were silently dropped, so the Cartel Stim kept its default 15s duration and 15s cooldown, gave no stat bonuses and made no penance progress.
