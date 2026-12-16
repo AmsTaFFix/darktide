@@ -1850,7 +1850,7 @@ mod:hook_require("scripts/settings/equipment/weapon_templates/plasma_rifles/sett
 end)
 
 mod:hook_require("scripts/extension_systems/weapon/actions/action_shoot_hit_scan", function(ActionShootHitScan)
-	mod:hook(ActionShootHitScan, "_shoot", function(func, self, position, rotation, power_level, charge_level, t, fire_config)
+	mod:hook(ActionShootHitScan, "_shoot", function(func, self, dt, t, position, rotation, power_level, charge_level, fire_config)
 		local should_force_full_charge = mod_enabled
 			and force_full_charge_damage_enabled()
 			and fire_config
@@ -1862,7 +1862,7 @@ mod:hook_require("scripts/extension_systems/weapon/actions/action_shoot_hit_scan
 			charge_level = 1
 		end
 
-		return func(self, position, rotation, power_level, charge_level, t, fire_config)
+		return func(self, dt, t, position, rotation, power_level, charge_level, fire_config)
 	end)
 end)
 
