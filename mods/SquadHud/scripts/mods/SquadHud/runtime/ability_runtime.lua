@@ -95,6 +95,28 @@ local function regen_progress(ability_extension, ability_settings, ability_type)
 	return math.clamp(charge_resource / cost_per_charge, 0, 1)
 end
 
+-- get_ability_resource_cost_per_use errors on husks (every teammate), so for them the base cost is read from the
+-- ability settings the same way PlayerUnitAbilityExtension does; husk stat buffs are empty, so no cost modifiers.
+local function resource_cost_per_use(ability_extension, ability_settings, ability_type)
+	if ability_extension.__class_name ~= "PlayerHuskAbilityExtension" then
+		return ability_extension:get_ability_resource_cost_per_use(ability_type)
+	end
+
+	local cost_per_use = ability_settings.resource_cost_per_use
+
+	if type(cost_per_use) == "number" then
+		return cost_per_use
+	end
+
+	local cost_percent_per_use = ability_settings.resource_cost_percent_per_use
+
+	if type(cost_percent_per_use) == "number" then
+		return cost_percent_per_use * ability_extension:max_ability_resource(ability_type)
+	end
+
+	return nil
+end
+
 -- Abilities paid from a shared resource pool (the Sister's two abilities share one): each is ready once the pool
 -- covers its own cost, so its progress is remaining / cost, not the pool's regen. Mirrors vanilla's
 -- HudElementPlayerAbility._shared_resource_cost_progress; nil when the ability doesn't work that way.
@@ -103,7 +125,7 @@ local function shared_resource_cost_progress(ability_extension, ability_settings
 		return nil
 	end
 
-	local cost = ability_extension:get_ability_resource_cost_per_use(ability_type)
+	local cost = resource_cost_per_use(ability_extension, ability_settings, ability_type)
 
 	if type(cost) ~= "number" or cost <= 0 then
 		return nil
