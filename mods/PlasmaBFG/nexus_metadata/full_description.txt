@@ -1,0 +1,34 @@
+[size=4][b]Description[/b][/size]
+[color=#D4D4D8]This is an unofficial revival of [url=https://www.nexusmods.com/warhammer40kdarktide/mods/834]PlasmaBFG[/url] by [url=https://www.nexusmods.com/warhammer40kdarktide/users/5466865]ImperialSkoom[/url], who discontinued it and invited anyone to modify and reupload it. All credit for the mod goes to ImperialSkoom. This build keeps it working on the current game patch; see the changelog attached to each file for what changed.
+
+PlasmaBFG improves the Plasma Gun with smoother held-fire, an automatic empty-mag reload, and customizable weapon stats.
+
+[b]Want the Plasma Gun to never blow up in your face and vent heat on its own?[/b] Take a close look at [url=https://www.nexusmods.com/warhammer40kdarktide/mods/1057]No More Overloads - Psyker Peril Assist[/url] by Quoeiza. Despite the name it works on the Plasma Gun for any class: it blocks the braced shot at maximum heat so the gun can't self-detonate, and its automatic plasma venting holds the weapon special for you to vent heat when you are about to overheat. It pairs well with PlasmaBFG.[/color]
+
+[size=4][b]Installation instructions[/b][/size]
+[color=#D4D4D8]1. Uninstall/disable the original [url=https://www.nexusmods.com/warhammer40kdarktide/mods/834]PlasmaBFG[/url] if you still have it.
+2. Install and enable [url=https://www.nexusmods.com/warhammer40kdarktide/mods/19]Darktide Mod Loader[/url] and [url=https://www.nexusmods.com/warhammer40kdarktide/mods/8]Darktide Mod Framework[/url].
+3. Install this archive with Vortex, or extract it into <game>\mods\ so you get <game>\mods\PlasmaBFG\.
+4. Make sure "PlasmaBFG" is listed in <game>\mods\mod_load_order.txt.[/color]
+
+[size=4][b]Main features[/b][/size]
+[color=#D4D4D8][list]
+[*]Primary hold for sustained fire.[/*]
+[*]Automatic reload when the magazine runs empty.[/*]
+[*]Customizable stat sliders for firing feel, ammo and damage.[/*]
+[*]Built specifically for the Plasma Gun.[/*]
+[/list]
+Stat changes only apply locally: the server rejects them, so they only take effect in solo play.[/color]
+
+[size=4][b]Requirements[/b][/size]
+[color=#D4D4D8][url=https://www.nexusmods.com/warhammer40kdarktide/mods/19]Darktide Mod Loader[/url] and [url=https://www.nexusmods.com/warhammer40kdarktide/mods/8]Darktide Mod Framework[/url].[/color]
+
+[size=4][b]Shout outs[/b][/size]
+[color=#D4D4D8]This is not my mod. PlasmaBFG was made by [url=https://www.nexusmods.com/warhammer40kdarktide/users/5466865]ImperialSkoom[/url], and all credit for it goes to them.
+
+[list]
+[*]Original mod: [url=https://www.nexusmods.com/warhammer40kdarktide/mods/834]PlasmaBFG on Nexus[/url][/*]
+[*]Original author: [url=https://www.nexusmods.com/warhammer40kdarktide/users/5466865]ImperialSkoom[/url][/*]
+[*]Patch 1.14 crash fix and zh-tw translation: [url=https://github.com/SyuanTsai/Warhammer-40-000-DARKTIDE-Mods]SyuanTsai[/url][/*]
+[*]Plasma Gun anti-explosion and auto-venting: [url=https://www.nexusmods.com/warhammer40kdarktide/mods/1057]No More Overloads[/url] by Quoeiza[/*]
+[/list][/color]

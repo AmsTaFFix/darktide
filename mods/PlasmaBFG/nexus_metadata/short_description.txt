@@ -1,0 +1,1 @@
+Unofficial revival of ImperialSkoom's discontinued PlasmaBFG - smoother held-fire, empty-mag reload and customizable stats for the Plasma Gun, updated for the current patch. All credit to ImperialSkoom.

@@ -13,6 +13,7 @@ Consequence for agents on `psych_ward`, `SquadHud`, and `DivisionHUD`: **keep di
 `crosshair_hud` is the exception: treat it as **our own continued development**, as if the upstream author will never return. New features are welcome, and bugfixes should be done properly (fix the root cause, refactor the surrounding code if that is the right fix) rather than kept artificially minimal. Ordinary feature-development judgment applies, same as `DuelingSwordSpeedTech`; the in-tree feature pattern (`hud_element_crosshair_hud/features/<name>.lua` + settings group + localization) is the default shape for new indicators.
 
 - `DuelingSwordSpeedTech` — our **own** mod, not a vendored fork: derived from ImperialSkoom's `SprintKnifeHeavy` (Nexus mod 799), retargeted at the Dueling Sword (`combatsword_p3` family) instead of the Combat Knife. No upstream to stay mergeable with, so the minimal-diff rule above doesn't bind it — ordinary feature-development judgment applies instead.
+- `PlasmaBFG` — revival of ImperialSkoom's **discontinued** PlasmaBFG (Nexus mod 834), whose page invites anyone to modify and reupload it. Vendored from `3rdparty/SyuanTsai-Darktide-Mods/` (SyuanTsai's collection, which also carries the patch 1.14 hitscan fix and zh-tw strings). The author is gone, so like `crosshair_hud` it is developed freely; still pull SyuanTsai's later fixes verbatim where they apply. Its Nexus page points Plasma Gun anti-explosion / auto-venting users at Quoeiza's No More Overloads (Nexus mod 1057) rather than duplicating it.
 
 ## Layout
 
@@ -37,6 +38,7 @@ Mods:
 - **SquadHud** — four compact strike-team panels (health, toughness, statuses, distance, resources, loadout) replacing the vanilla squad UI. Note: dir is PascalCase `mods/SquadHud/` (not snake_case), matching its upstream dir and `new_mod("SquadHud")` id; a multi-file mod under `scripts/mods/SquadHud/`. Commit scope is written `squad_hud` per the Git convention below.
 - **DivisionHUD** — a The-Division-style combat HUD: health/toughness/stamina bars, resource and loadout boxes, ability/blitz timers, buff rows, plus enemy-target, alerts, proximity, and danger-zone panels, with optional vanilla-HUD suppression. Note: dir is PascalCase `mods/DivisionHUD/` (not snake_case), matching its upstream dir and `new_mod("DivisionHUD")` id; a multi-file mod under `scripts/mods/DivisionHUD/`. Commit scope is written `division_hud` per the Git convention below.
 - **DuelingSwordSpeedTech** — automates the Dueling Sword (`combatsword_p3`) sprint-attack-slide speed tech: sprint, attack, slide right as speed peaks, chain into the next attack. Two techniques (Light, recommended; Heavy, experimental), tuned from live Claude Bridge telemetry. Our own mod, no upstream.
+- **PlasmaBFG** — Plasma Gun quality of life: primary hold for sustained fire, automatic empty-mag reload, and stat sliders (firing feel, ammo, damage) that the server rejects, so they only apply in solo play. Note: dir is PascalCase `mods/PlasmaBFG/`, matching its upstream dir and `new_mod("PlasmaBFG")` id. Commit scope is written `plasma_bfg`.
 
 ## Reference submodules
 
@@ -46,6 +48,7 @@ All submodules are reference material, `shallow = true`, never edited or committ
 - Grep `3rdparty/Darktide-Mod-Framework/dmf/` for the DMF API (`mod:hook`, `mod:persistent_table`, etc).
 - `3rdparty/Zombine-Darktide-Mods/true_level/` — Zombine's True Level mod, the source for SquadHud's optional True Level integration (`get_mod("true_level")`: `get_true_levels(character_id)`, `is_enabled()`, `get("display_style")`).
 - `3rdparty/rrmllnv-Darktide-Mods/` — rrmllnv's full mod collection, the upstream source for both `SquadHud` (`SquadHud/`) and `DivisionHUD` (`DivisionHUD/`). Grep it to compare the vendored fork against pristine upstream, or to isolate a community-fix delta.
+- `3rdparty/SyuanTsai-Darktide-Mods/` — SyuanTsai's Darktide mod collection (zh-tw translations plus fixes), the source for `PlasmaBFG` (`Warhammer 40,000 DARKTIDE/mods/PlasmaBFG/`; `.hash/PlasmaBFG.hash` records which Nexus file it tracks). Checkout on Windows needs `git -C 3rdparty/SyuanTsai-Darktide-Mods config core.longpaths true`.
 - `3rdparty/` is 200+ MB and will dominate a repo-wide grep — scope searches to `mods/` by default.
 
 ## Lua conventions
@@ -89,7 +92,8 @@ screenshots, no input synthesis, no asking the user to click anything.
 tools/deploy.ps1
 ```
 
-Copies `mods/psych_ward`, `mods/crosshair_hud`, `mods/SquadHud`, and `tools/claude_bridge` into
+Copies `mods/psych_ward`, `mods/crosshair_hud`, `mods/SquadHud`, `mods/DuelingSwordSpeedTech`,
+`mods/DivisionHUD`, `mods/PlasmaBFG`, and `tools/claude_bridge` into
 `<Darktide>\mods\` (excluding `nexus_metadata/`), adds any missing name to
 `<Darktide>\mods\mod_load_order.txt`, and drops a `reload` request so a running game picks up
 the change. Defaults assume the game is installed at
@@ -205,7 +209,7 @@ mods/<name>/nexus_metadata/
 
 `CHANGELOG.md` is Keep-a-Changelog shaped, newest first: `## <version> — YYYY-MM-DD`, then `### Fixed`/`### Changed`/`### Added` with `-` bullets, one per user-visible effect (crash message or game patch where that's what the user recognizes, not commit hashes or file paths).
 
-Unreleased work accumulates under a `## [Unreleased]` section pinned at the very top of `CHANGELOG.md`, above the newest released version, with the same `### Fixed`/`### Changed`/`### Added` subsections and `-` bullets. **Every merged change records its user-visible effect under `## [Unreleased]` as part of that change — do not bump `VERSION` and do not write a `changelog/<version>.txt` slice per fix.** This applies to all mods (`psych_ward`, `crosshair_hud`, `SquadHud`, `DivisionHUD`). Cutting a release is a separate, explicit step the user asks for (see **Releasing**): only then does `## [Unreleased]` become `## <version> — YYYY-MM-DD`, `VERSION` get bumped, and a matching `changelog/<version>.txt` plain-text slice get written with that version's items. A released version always needs both its `CHANGELOG.md` entry and its matching `changelog/<version>.txt` slice (one item per line, no `-` dashes, no BBCode); the `.md` wins on conflict.
+Unreleased work accumulates under a `## [Unreleased]` section pinned at the very top of `CHANGELOG.md`, above the newest released version, with the same `### Fixed`/`### Changed`/`### Added` subsections and `-` bullets. **Every merged change records its user-visible effect under `## [Unreleased]` as part of that change — do not bump `VERSION` and do not write a `changelog/<version>.txt` slice per fix.** This applies to all mods (`psych_ward`, `crosshair_hud`, `SquadHud`, `DivisionHUD`, `PlasmaBFG`). Cutting a release is a separate, explicit step the user asks for (see **Releasing**): only then does `## [Unreleased]` become `## <version> — YYYY-MM-DD`, `VERSION` get bumped, and a matching `changelog/<version>.txt` plain-text slice get written with that version's items. A released version always needs both its `CHANGELOG.md` entry and its matching `changelog/<version>.txt` slice (one item per line, no `-` dashes, no BBCode); the `.md` wins on conflict.
 
 ## Development workflow
 
