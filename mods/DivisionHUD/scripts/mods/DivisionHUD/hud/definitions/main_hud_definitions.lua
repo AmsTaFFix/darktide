@@ -151,7 +151,7 @@ local HUD_GLASS_PLATE_COLOR = {
 }
 
 local HUD_WEAPON_ICON_CONTAINER = "content/ui/materials/hud/icons/weapon_icon_container"
-local RIGHT_SLOT_ICON_FALLBACK = "content/ui/materials/icons/weapons/flat/grenade"
+local RIGHT_SLOT_ICON_FALLBACK = "content/ui/materials/icons/throwables/hud/small/party_grenade"
 local RIGHT_GRID_ORIGIN_X = BIG_AMMO_W_LAYOUT + GAP_LEFT_TO_GRID
 local RIGHT_BOTTOM_ROW_Y = WIELDED_ROW_HEIGHT + RIGHT_BOTTOM_ROW_GAP
 
