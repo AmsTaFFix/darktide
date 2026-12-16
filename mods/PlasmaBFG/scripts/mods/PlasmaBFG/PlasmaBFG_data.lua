@@ -132,6 +132,15 @@ return {
 				title = "group_venting",
 				sub_widgets = {
 					{
+						setting_id = "auto_vent_start_percent",
+						title = "auto_vent_start_percent",
+						type = "numeric",
+						tooltip = "auto_vent_start_percent_description",
+						default_value = 99,
+						range = { 80, 99 },
+						decimals_number = 0,
+					},
+					{
 						setting_id = "vent_speed_multiplier",
 						title = "vent_speed_multiplier",
 						type = "numeric",

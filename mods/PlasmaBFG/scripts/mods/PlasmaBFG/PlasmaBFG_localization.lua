@@ -119,6 +119,14 @@ return {
 		en = "Reloads an empty magazine and resumes held primary when the reload ends.",
 		["zh-tw"] = "彈匣打空時自動換彈，並在換彈結束後恢復按住主要射擊。",
 	},
+	auto_vent_start_percent = {
+		en = "Auto-Vent Heat %%",
+		["zh-tw"] = "自動散熱熱量 %%",
+	},
+	auto_vent_start_percent_description = {
+		en = "Heat level where automatic venting starts. Lower values are safer. Higher values keep more heat.",
+		["zh-tw"] = "自動散熱開始的熱量門檻。數值越低越安全；數值越高會保留更多熱量。",
+	},
 	vent_speed_multiplier = {
 		en = "Vent Time",
 		["zh-tw"] = "散熱時間",
