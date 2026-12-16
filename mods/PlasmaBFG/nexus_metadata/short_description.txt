@@ -1,1 +1,1 @@
-Unofficial continuation of ImperialSkoom's discontinued PlasmaBFG - smoother held-fire, empty-mag reload and customizable stats for the Plasma Gun, updated for the current patch. All credit to ImperialSkoom.
+Unofficial continuation of ImperialSkoom's discontinued PlasmaBFG: hold-to-fire, auto reload and auto vent for the Plasma Gun, updated for the current patch.
