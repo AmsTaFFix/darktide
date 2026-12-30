@@ -23,6 +23,24 @@ return {
 	group_damage_description = {
 		en = "Controls direct beam damage, chained arc damage, chained arc stagger, and braced damage behavior.",
 	},
+	group_visual_aids = {
+		en = "Visual Aids",
+	},
+	group_visual_aids_description = {
+		en = "Controls the crosshair tint and the priority target outlines.",
+	},
+	crosshair_tint_enabled = {
+		en = "Green Crosshair on Target",
+	},
+	crosshair_tint_enabled_description = {
+		en = "Turns the crosshair green while the Arc Rifle is aimed at an enemy.",
+	},
+	priority_outlines_enabled = {
+		en = "Priority Target Outlines",
+	},
+	priority_outlines_enabled_description = {
+		en = "Outlines elites, specialists and bosses within 50 m while Precision Stance is active and the Arc Rifle is in hand.",
+	},
 	group_ammo_handling = {
 		en = "Ammo & Handling",
 	},
@@ -129,7 +147,7 @@ return {
 		en = "Focused Braced Mode",
 	},
 	braced_profiles_enabled_description = {
-		en = "Uses the Arc Rifle's braced hit-scan and chain damage behavior while braced.",
+		en = "Uses the game's unused braced damage profiles while braced: slightly more beam damage and stickier stagger, but weaker arcs from the second link on. Leave off for the strongest arcs.",
 	},
 	direct_damage_multiplier = {
 		en = "Direct Beam Damage",

@@ -174,7 +174,7 @@ return {
 						title = "braced_profiles_enabled",
 						type = "checkbox",
 						tooltip = "braced_profiles_enabled_description",
-						default_value = true,
+						default_value = false,
 					},
 					{
 						setting_id = "direct_damage_multiplier",
@@ -202,6 +202,27 @@ return {
 						default_value = 1.80,
 						range = { 1.00, 5.00 },
 						decimals_number = 2,
+					},
+				},
+			},
+			{
+				setting_id = "group_visual_aids",
+				type = "group",
+				title = "group_visual_aids",
+				sub_widgets = {
+					{
+						setting_id = "crosshair_tint_enabled",
+						title = "crosshair_tint_enabled",
+						type = "checkbox",
+						tooltip = "crosshair_tint_enabled_description",
+						default_value = true,
+					},
+					{
+						setting_id = "priority_outlines_enabled",
+						title = "priority_outlines_enabled",
+						type = "checkbox",
+						tooltip = "priority_outlines_enabled_description",
+						default_value = true,
 					},
 				},
 			},

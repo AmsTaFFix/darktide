@@ -71,6 +71,8 @@ local MAGAZINE_MULTIPLIER_SETTING = "magazine_multiplier"
 local AMMO_POOL_MULTIPLIER_SETTING = "ammo_pool_multiplier"
 local RECOIL_MULTIPLIER_SETTING = "recoil_multiplier"
 local SPREAD_MULTIPLIER_SETTING = "spread_multiplier"
+local CROSSHAIR_TINT_ENABLED_SETTING = "crosshair_tint_enabled"
+local PRIORITY_OUTLINES_ENABLED_SETTING = "priority_outlines_enabled"
 
 local SETTING_DEFINITIONS = {
 	[HIP_AUTO_FIRE_TIME_SETTING] = {
@@ -170,7 +172,7 @@ local SETTING_DEFINITIONS = {
 		value_type = "number",
 	},
 	[BRACED_PROFILES_ENABLED_SETTING] = {
-		default = true,
+		default = false,
 		value_type = "boolean",
 	},
 	[DIRECT_DAMAGE_MULTIPLIER_SETTING] = {
@@ -214,6 +216,14 @@ local SETTING_DEFINITIONS = {
 		max = 1.00,
 		min = 0.05,
 		value_type = "number",
+	},
+	[CROSSHAIR_TINT_ENABLED_SETTING] = {
+		default = true,
+		value_type = "boolean",
+	},
+	[PRIORITY_OUTLINES_ENABLED_SETTING] = {
+		default = true,
+		value_type = "boolean",
 	},
 }
 
@@ -333,6 +343,14 @@ end
 
 local function braced_profiles_enabled()
 	return get_setting_value(BRACED_PROFILES_ENABLED_SETTING)
+end
+
+local function crosshair_tint_enabled()
+	return get_setting_value(CROSSHAIR_TINT_ENABLED_SETTING)
+end
+
+local function priority_outlines_enabled()
+	return get_setting_value(PRIORITY_OUTLINES_ENABLED_SETTING)
 end
 
 local function degrees_to_radians(degrees)
@@ -1198,7 +1216,7 @@ local function collect_desired_outlines(player_unit, player_position)
 end
 
 local function update_priority_outlines()
-	if not mod_enabled or not refresh_arc_state() or not has_precision_stance_active() then
+	if not mod_enabled or not priority_outlines_enabled() or not refresh_arc_state() or not has_precision_stance_active() then
 		clear_all_outlines()
 		return
 	end
@@ -1324,7 +1342,7 @@ local function is_crosshair_enemy_target(target_unit)
 end
 
 local function should_tint_crosshair()
-	if not mod_enabled or not refresh_arc_state() then
+	if not mod_enabled or not crosshair_tint_enabled() or not refresh_arc_state() then
 		return false
 	end
 
