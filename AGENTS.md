@@ -14,6 +14,7 @@ Consequence for agents on `psych_ward`, `SquadHud`, and `DivisionHUD`: **keep di
 
 - `DuelingSwordSpeedTech` — our **own** mod, not a vendored fork: derived from ImperialSkoom's `SprintKnifeHeavy` (Nexus mod 799), retargeted at the Dueling Sword (`combatsword_p3` family) instead of the Combat Knife. No upstream to stay mergeable with, so the minimal-diff rule above doesn't bind it — ordinary feature-development judgment applies instead.
 - `PlasmaBFG` — revival of ImperialSkoom's **discontinued** PlasmaBFG (Nexus mod 834), whose page invites anyone to modify and reupload it. Vendored from `3rdparty/SyuanTsai-Darktide-Mods/` (SyuanTsai's collection, which also carries the patch 1.14 hitscan fix and zh-tw strings). The author is gone, so like `crosshair_hud` it is developed freely; still pull SyuanTsai's later fixes verbatim where they apply. Its Nexus page also recommends Quoeiza's No More Overloads (Nexus mod 1057) for finer overheat control. Upstream deliberately forces auto-vent on (`FORCED_SAFETY_SETTING_IDS`): the same flag drives the overheat-explosion guard, and held fire explodes without it — expose the vent threshold, never an auto-vent off switch.
+- `ArcBFG` — revival of ImperialSkoom's **discontinued** ArcBFG (Nexus mod 955), whose page invites anyone to modify and reupload it. Vendored from the Nexus main file (version 1); there is no public git copy. Developed freely, like `PlasmaBFG`. Keep "Focused Braced Mode" off by default: it swaps in the game's unused `_brace` arc damage profile, which is weaker from the second link on.
 
 ## Layout
 
@@ -39,6 +40,7 @@ Mods:
 - **DivisionHUD** — a The-Division-style combat HUD: health/toughness/stamina bars, resource and loadout boxes, ability/blitz timers, buff rows, plus enemy-target, alerts, proximity, and danger-zone panels, with optional vanilla-HUD suppression. Note: dir is PascalCase `mods/DivisionHUD/` (not snake_case), matching its upstream dir and `new_mod("DivisionHUD")` id; a multi-file mod under `scripts/mods/DivisionHUD/`. Commit scope is written `division_hud` per the Git convention below.
 - **DuelingSwordSpeedTech** — automates the Dueling Sword (`combatsword_p3`) sprint-attack-slide speed tech: sprint, attack, slide right as speed peaks, chain into the next attack. Two techniques (Light, recommended; Heavy, experimental), tuned from live Claude Bridge telemetry. Our own mod, no upstream.
 - **PlasmaBFG** — Plasma Gun quality of life: primary hold for sustained fire, automatic empty-mag reload, always-on auto-vent at a configurable heat threshold (80-99%) that also replaces the overheat explosion, and stat sliders (firing feel, ammo, damage) that the server rejects, so they only apply in solo play. Note: dir is PascalCase `mods/PlasmaBFG/`, matching its upstream dir and `new_mod("PlasmaBFG")` id. Commit scope is written `plasma_bfg`.
+- **ArcBFG** — Arc Rifle tuning: shields the fire input from other input mods, tints the crosshair on enemies, outlines priority targets during Precision Stance, and adds stat sliders that only apply in solo play. Note: dir is PascalCase `mods/ArcBFG/`, matching its upstream dir and `new_mod("ArcBFG")` id. Commit scope is written `arc_bfg`.
 
 ## Reference submodules
 
@@ -93,7 +95,7 @@ tools/deploy.ps1
 ```
 
 Copies `mods/psych_ward`, `mods/crosshair_hud`, `mods/SquadHud`, `mods/DuelingSwordSpeedTech`,
-`mods/DivisionHUD`, `mods/PlasmaBFG`, and `tools/claude_bridge` into
+`mods/DivisionHUD`, `mods/PlasmaBFG`, `mods/ArcBFG`, and `tools/claude_bridge` into
 `<Darktide>\mods\` (excluding `nexus_metadata/`), adds any missing name to
 `<Darktide>\mods\mod_load_order.txt`, and drops a `reload` request so a running game picks up
 the change. Defaults assume the game is installed at
@@ -209,7 +211,7 @@ mods/<name>/nexus_metadata/
 
 `CHANGELOG.md` is Keep-a-Changelog shaped, newest first: `## <version> — YYYY-MM-DD`, then `### Fixed`/`### Changed`/`### Added` with `-` bullets, one per user-visible effect (crash message or game patch where that's what the user recognizes, not commit hashes or file paths).
 
-Unreleased work accumulates under a `## [Unreleased]` section pinned at the very top of `CHANGELOG.md`, above the newest released version, with the same `### Fixed`/`### Changed`/`### Added` subsections and `-` bullets. **Every merged change records its user-visible effect under `## [Unreleased]` as part of that change — do not bump `VERSION` and do not write a `changelog/<version>.txt` slice per fix.** This applies to all mods (`psych_ward`, `crosshair_hud`, `SquadHud`, `DivisionHUD`, `PlasmaBFG`). Cutting a release is a separate, explicit step the user asks for (see **Releasing**): only then does `## [Unreleased]` become `## <version> — YYYY-MM-DD`, `VERSION` get bumped, and a matching `changelog/<version>.txt` plain-text slice get written with that version's items. A released version always needs both its `CHANGELOG.md` entry and its matching `changelog/<version>.txt` slice (one item per line, no `-` dashes, no BBCode); the `.md` wins on conflict.
+Unreleased work accumulates under a `## [Unreleased]` section pinned at the very top of `CHANGELOG.md`, above the newest released version, with the same `### Fixed`/`### Changed`/`### Added` subsections and `-` bullets. **Every merged change records its user-visible effect under `## [Unreleased]` as part of that change — do not bump `VERSION` and do not write a `changelog/<version>.txt` slice per fix.** This applies to all mods (`psych_ward`, `crosshair_hud`, `SquadHud`, `DivisionHUD`, `PlasmaBFG`, `ArcBFG`). Cutting a release is a separate, explicit step the user asks for (see **Releasing**): only then does `## [Unreleased]` become `## <version> — YYYY-MM-DD`, `VERSION` get bumped, and a matching `changelog/<version>.txt` plain-text slice get written with that version's items. A released version always needs both its `CHANGELOG.md` entry and its matching `changelog/<version>.txt` slice (one item per line, no `-` dashes, no BBCode); the `.md` wins on conflict.
 
 ## Development workflow
 
