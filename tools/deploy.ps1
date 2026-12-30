@@ -30,7 +30,7 @@
 
 param(
     [string]$GameDir = "C:\Program Files (x86)\Steam\steamapps\common\Warhammer 40,000 DARKTIDE",
-    [string[]]$Mods = @("psych_ward", "crosshair_hud", "SquadHud", "DuelingSwordSpeedTech", "DivisionHUD", "PlasmaBFG", "claude_bridge"),
+    [string[]]$Mods = @("psych_ward", "crosshair_hud", "SquadHud", "DuelingSwordSpeedTech", "DivisionHUD", "PlasmaBFG", "ArcBFG", "claude_bridge"),
     [switch]$SkipReload
 )
 

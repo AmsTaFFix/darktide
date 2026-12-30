@@ -1,0 +1,38 @@
+[size=4][b]Description[/b][/size]
+[color=#D4D4D8]Unofficial continuation of [url=https://www.nexusmods.com/warhammer40kdarktide/mods/955]ArcBFG[/url] by [url=https://www.nexusmods.com/warhammer40kdarktide/users/5466865]ImperialSkoom[/url], who discontinued it and invited anyone to reupload it. All credit goes to ImperialSkoom.
+
+Original description:
+[quote][b]ArcBFG[/b]
+Improves the Arc Rifle with smoother continuous fire, protected hold-to-fire input, and tuning options.
+
+[b]Features[/b]
+[list]
+[*]Protects continuous-fire behavior from other input/fire-control mods while the Arc Rifle is equipped[/*]
+[*]Customizable stat sliders[/*]
+[*]Changes in stats only work locally[/*]
+[*]Built specifically for the Arc Rifle[/*]
+[*]Blessed by the Omnissiah while using stance.exe[/*]
+[/list]
+[b]Note[/b]
+Please feel free to modify and reupload this mod.[/quote][/color]
+
+[size=4][b]Installation instructions[/b][/size]
+[color=#D4D4D8]1. Remove the original ArcBFG if installed.
+2. Install with Vortex, or extract into <game>\mods\ so you get <game>\mods\ArcBFG\.
+3. Add "ArcBFG" to <game>\mods\mod_load_order.txt.[/color]
+
+[size=4][b]Main features[/b][/size]
+[color=#D4D4D8][list]
+[*]Keeps other input mods (FullAuto, Skitarius and similar) from interfering with the fire button while you hold the Arc Rifle.[/*]
+[*]Green crosshair while you aim at an enemy. Can be turned off.[/*]
+[*]Outlines on elites, specialists and bosses within 50 m during Precision Stance. Can be turned off.[/*]
+[*]Stat sliders for fire rate, arcs, damage, ammo, recoil and spread. These are for solo play only: online the server decides the real values, so they will not raise your damage there.[/*]
+[/list][/color]
+
+[size=4][b]Requirements[/b][/size]
+[color=#D4D4D8][url=https://www.nexusmods.com/warhammer40kdarktide/mods/19]Darktide Mod Loader[/url] and [url=https://www.nexusmods.com/warhammer40kdarktide/mods/8]Darktide Mod Framework[/url].[/color]
+
+[size=4][b]Shout outs[/b][/size]
+[color=#D4D4D8][list]
+[*][url=https://www.nexusmods.com/warhammer40kdarktide/users/5466865]ImperialSkoom[/url] - the original mod.[/*]
+[/list][/color]

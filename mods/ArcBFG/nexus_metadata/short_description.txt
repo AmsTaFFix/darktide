@@ -1,0 +1,1 @@
+Unofficial continuation of ImperialSkoom's discontinued ArcBFG for the Arc Rifle: protected hold-to-fire, target highlights, and solo-only sliders for fire rate, arcs, damage and ammo.
